@@ -96,7 +96,10 @@ async function main() {
   console.log('   3. Set agent URI on-chain');
   console.log('');
 
-  const result = await agent.registerIPFS();
+  const registration = await agent.registerIPFS();
+  console.log('   Transaction submitted:', registration.hash);
+  console.log('   Waiting for confirmation...');
+  const { result } = await registration.waitMined();
 
   // Output results
   console.log('');
